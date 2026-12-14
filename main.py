@@ -1,8 +1,5 @@
 import os
 
-# Python script developed by Danielodas
-# Only avaliable on Windows
-
 print("----------------------------------")
 print("GMLPZ - Windows version - Build 41")
 print("----------------------------------")

@@ -5,9 +5,10 @@ A simple Python script to display the mod list of a selected **Project Zomboid**
 ## Features
 
 - Automatically detects the current Windows user.
+- Supports game modes from Project Zomboid Build 41 and Build 42.
 - Lists available game saves for the selected game mode.
-- Allows you to select a specific save.
-- Reads the save's `mods.txt` file.
+- Allows you to select a save from the available list.
+- Reads the selected save's `mods.txt` file.
 - Displays all installed mods in an ordered list.
 
 ## Requirements
@@ -30,19 +31,28 @@ python GMLPZ.py
 ## Usage
 
 1. Launch the script.
-2. Select your game mode:
-   - Apocalypse
-   - Survivor
-   - Builder
-   - Sandbox
+2. Select your game mode from the available list.
 3. Select one of the available saves.
-4. The script will display the mods associated with that save.
+4. The script will read the save's `mods.txt` file.
+5. The installed mods will be displayed in an ordered list.
+
+## Supported Game Modes
+
+| Game Mode | Build 41 | Build 42 |
+|---|:---:|:---:|
+| Apocalypse | Yes | Yes |
+| Outbreak | No | Yes |
+| Rising | No | Yes |
+| Extinction | No | Yes |
+| Survivor | Yes | No |
+| Builder | Yes | No |
+| Sandbox | Yes | Yes |
 
 ## Compatibility
 
 **Operating System:** Windows only.
 
-The script currently uses the default Project Zomboid save directory:
+The script uses the default Project Zomboid save directory:
 
 ```text
 C:/Users/<username>/Zomboid/Saves/
@@ -52,4 +62,4 @@ Custom save locations are not supported.
 
 ## Version
 
-**Project Zomboid Build 41 – Windows Version**
+**Project Zomboid Build 41 & Build 42 – Windows Version**

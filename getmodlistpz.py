@@ -3,8 +3,9 @@ import os
 # Python script developed by Danielodas
 # Only avaliable on Windows
 
-print("Only works on Windows\nPython script developed by Daniel 'Danielodas' Lleó\n12/30/2023")
-print("-----------------")
+print("----------------------------------")
+print("GMLPZ - Windows version - Build 41")
+print("----------------------------------")
 
 user = os.getlogin()
 

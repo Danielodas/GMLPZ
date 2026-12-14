@@ -1,3 +1,55 @@
-# GetModListPZ
-A Python script that gives you a list of all your mods you have on in a load you select from the game Project Zomboid.
-Both the executable and source code are uploaded.
+# GMLPZ – Windows Version
+
+A simple Python script to display the mod list of a selected **Project Zomboid** save.
+
+## Features
+
+- Automatically detects the current Windows user.
+- Lists available game saves for the selected game mode.
+- Allows you to select a specific save.
+- Reads the save's `mods.txt` file.
+- Displays all installed mods in an ordered list.
+
+## Requirements
+
+- Windows operating system.
+- Python 3.x.
+- Project Zomboid installed.
+- At least one existing save.
+
+## Installation
+
+1. Download or clone this repository.
+2. Make sure Python 3.x is installed.
+3. Run the script using:
+
+```bash
+python GMLPZ.py
+```
+
+## Usage
+
+1. Launch the script.
+2. Select your game mode:
+   - Apocalypse
+   - Survivor
+   - Builder
+   - Sandbox
+3. Select one of the available saves.
+4. The script will display the mods associated with that save.
+
+## Compatibility
+
+**Operating System:** Windows only.
+
+The script currently uses the default Project Zomboid save directory:
+
+```text
+C:/Users/<username>/Zomboid/Saves/
+```
+
+Custom save locations are not supported.
+
+## Version
+
+**Project Zomboid Build 41 – Windows Version**

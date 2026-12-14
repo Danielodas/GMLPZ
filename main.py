@@ -1,53 +1,98 @@
 import os
 
-print("----------------------------------")
-print("GMLPZ - Windows version - Build 41")
-print("----------------------------------")
+valid_modes = [
+    "Apocalypse",   #B42 & B41
+    "Outbreak",     #B42
+    "Rising",       #B42
+    "Extinction",   #B42
+    "Survivor",     #B41
+    "Builder",      #B41
+    "Sandbox"       #B42 & B41
+]
 
-user = os.getlogin()
+def cliLine():
+    print("----------------------------------")
 
-valid_modes = ["Apocalypse", "Survivor", "Builder", "Sandbox"]
 
-gamemode = input("Enter the gamemode of your game (Apocalypse/Survivor/Builder/Sandbox) : ")
+def cliHeader():
+    cliLine()
+    print("GMLPZ - Windows version - Build 41")
+    cliLine()
 
-while gamemode not in valid_modes:
-    gamemode = input("Invalid gamemode. Please enter a valid gamemode (Apocalypse/Survivor/Builder/Sandbox): ")
 
-loadsfolder = f'C:/Users/{user}/Zomboid/Saves/{gamemode}'
+def getValidNumber(prompt, max_value):
+    while True:
+        try:
+            number = int(input(prompt))
+            if 1 <= number <= max_value:
+                return number
+        except ValueError:
+            pass
 
-try:
-    loads = os.listdir(loadsfolder)
-    print(f"{gamemode} loads :")
-    loadslist = []
-    for load in loads:
-        loadslist.append(load)
-        print(load)
-except FileNotFoundError:
-    print("Error: folder not found.")
+        print("Invalid selection. Please try again.")
 
-loadname = input("Enter your load name : ")
 
-while loadname not in loadslist:
-    print("That is not an actual load.")
-    loadname = input("Enter your load name : ")
+def chooseGamemode():
+    print("Gamemodes:")
+    for i, mode in enumerate(valid_modes):
+        print(f"{i+1}. {mode}")
 
-pzmodlist = f'C:/Users/{user}/Zomboid/Saves/{gamemode}/{loadname}/mods.txt'
+    return getValidNumber("Choose a gamemode: ", len(valid_modes))
 
-ordinalnum = 1
 
-try:
-    with open(pzmodlist, 'r') as txt:
-        lines = txt.readlines()
-except FileNotFoundError:
-    print("Error: file not found.")
+def analyzeModsFile(mods_file):
+    try:
+        with open(mods_file, "r", encoding="utf-8") as txt:
+            lines = txt.readlines()
+    except FileNotFoundError:
+        print("Error: mods.txt file not found.")
+        return
 
-print(f"Mod list of the game {loadname} :")
+    cliLine()
+    print("Mod list:")
 
-for line in lines:
-    if "mod =" in line:
-        modifyline = line.replace('mod =', f"Mod {ordinalnum} :").rstrip(',\n')
-        print(f"{modifyline}")
-        ordinalnum += 1
+    ordinal_num = 1
+    for line in lines:
+        if "mod =" in line:
+            modifyline = line.replace("mod =", f"Mod {ordinal_num} :").rstrip(",\n")
+            print(modifyline)
+            ordinal_num += 1
+    if ordinal_num == 1:
+        print("No mods found.")
 
-print("-----------------")
+
+def analyzeLoad(gamemode):
+    gamemode_name = valid_modes[gamemode]
+    saves_folder = os.path.join(os.path.expanduser("~"), "Zomboid", "Saves", gamemode_name)
+
+    try:
+        loads = os.listdir(saves_folder)
+    except FileNotFoundError:
+        print("Error: folder not found.")
+        return
+
+    if not loads:
+        print("No loads found.")
+        return
+
+    cliLine()
+    print(f"{gamemode_name} loads:")
+
+    for i, load in enumerate(loads):
+        print(f"{i+1}. {load}")
+
+    cliLine()
+
+    load_index = getValidNumber("Choose a load: ", len(loads))
+    load_name = loads[load_index - 1]
+
+    mods_file = os.path.join(saves_folder, load_name, "mods.txt")
+    analyzeModsFile(mods_file)
+
+
+cliHeader()
+gamemode = chooseGamemode() - 1
+analyzeLoad(gamemode)
+
+cliLine()
 input("Press Enter to exit...")
